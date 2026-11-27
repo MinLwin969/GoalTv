@@ -1,69 +1,701 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="styles.css">
-  <title>Play Store</title>
+  <title>Goal!Tv - App Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #01875f;
+      --primary-hover: #016e4d;
+      --accent: #7c3aed;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+      --guide-bg: #eff6ff;
+      --guide-border: #bfdbfe;
+      --guide-text: #1e3a8a;
+      --guide-sub: #1d4ed8;
+      --protect-bg: #fffbeb;
+      --protect-border: #fde68a;
+      --protect-text: #92400e;
+      --protect-sub: #78350f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding-bottom: 30px;
+    }
+
+    .app-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      min-height: 100vh;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+      padding: 24px 20px;
+    }
+
+    /* Top App Header */
+    .app-info {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      flex-shrink: 0;
+      background-color: #090a11;
+    }
+
+    .app-details h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .developer-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .version-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f3f4f6;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    /* Metadata Stats Bar */
+    .app-metadata {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 24px 0;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .meta-item {
+      position: relative;
+      padding: 0 8px;
+    }
+
+    .meta-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background-color: var(--border-color);
+    }
+
+    .meta-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .meta-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Install Button */
+    .download-section {
+      margin-bottom: 26px;
+    }
+
+    .download-button {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      background: linear-gradient(135deg, #01875f 0%, #059669 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(1, 135, 95, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    }
+
+    .download-button:hover {
+      background: linear-gradient(135deg, #016e4d 0%, #047857 100%);
+      box-shadow: 0 6px 18px rgba(1, 135, 95, 0.38);
+    }
+
+    .download-button:active {
+      transform: scale(0.98);
+    }
+
+    .download-button.downloading {
+      background: #374151;
+      box-shadow: none;
+    }
+
+    /* Single 1:1 Screenshot Section */
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-hint {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .screenshots-section {
+      margin-bottom: 26px;
+    }
+
+    .single-screenshot-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      cursor: zoom-in;
+      background-color: #f9fafb;
+    }
+
+    .single-screenshot-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .single-screenshot-wrapper:hover img {
+      transform: scale(1.02);
+    }
+
+    .zoom-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      pointer-events: none;
+    }
+
+    /* AFTv Downloader Guide Card */
+    .aftv-guide-card {
+      background-color: var(--guide-bg);
+      border: 1px solid var(--guide-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .aftv-guide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .aftv-guide-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--guide-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .code-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 4px 10px;
+    }
+
+    .code-value {
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: 0.5px;
+    }
+
+    .copy-btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .guide-preview-img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+
+    .guide-preview-img:hover {
+      transform: scale(1.01);
+    }
+
+    .aftv-guide-card .guide-preview-img {
+      border: 1px solid #bfdbfe;
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
+    }
+
+    .aftv-steps {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+
+    .aftv-steps li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 26px;
+      font-size: 13.5px;
+      color: var(--guide-sub);
+      margin-bottom: 6px;
+    }
+
+    .aftv-steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .aftv-steps li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    /* Play Protect Install Guide Card */
+    .play-protect-card {
+      background-color: var(--protect-bg);
+      border: 1px solid var(--protect-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .play-protect-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--protect-text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .play-protect-card .guide-preview-img {
+      border: 1px solid #fcd34d;
+      box-shadow: 0 2px 8px rgba(146, 64, 14, 0.08);
+    }
+
+    .protect-steps {
+      list-style: none;
+      counter-reset: protect-counter;
+    }
+
+    .protect-steps li {
+      counter-increment: protect-counter;
+      position: relative;
+      padding-left: 26px;
+      font-size: 13.5px;
+      color: var(--protect-sub);
+      margin-bottom: 6px;
+    }
+
+    .protect-steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .protect-steps li::before {
+      content: counter(protect-counter);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: #d97706;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    /* About Description */
+    .app-description p {
+      font-size: 14.5px;
+      color: #374151;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    /* Feature Tags */
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 24px;
+    }
+
+    .tag {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #374151;
+      background-color: #f3f4f6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .app-footer a {
+      color: #1877f2;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .app-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Lightbox Modal for Images */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      color: #fff;
+      font-size: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1;
+    }
+  </style>
 </head>
 <body>
+
   <div class="app-container">
+    <!-- App Header -->
     <div class="app-info">
-      <img class="logo" src="https://i.postimg.cc/h4Jg9nzm/Goal-Tv.jpg" alt="App Icon">
+      <img class="logo" src="https://i.postimg.cc/GpNVQPcS/Goaltv.png" alt="Goal!Tv App Icon">
       <div class="app-details">
-        <h1>Goal!Tv</h1>
-        <p>MgZinMinLwin</p>
-        <p class="version">Version: 1.6</p>
+        <h1>GoalTv</h1>
+        <div class="developer-name">MgZinMinLwin</div>
+        <span class="version-badge">Version 1.6</span>
       </div>
     </div>
 
+    <!-- App Metadata Stats -->
     <div class="app-metadata">
-      <p>2M reviews | 4MB | Rated for 12+</p>
-    </div>
-
-    <div class="download-section" onclick="startDownload()">
-  <div class="download-button-container">
-    <div class="download-button">Install</div>
-  </div>
-</div>
-
-
-    </div>
-
-    <div class="screenshots-section">
-      <h2>Screenshots</h2>
-      <div class="screenshots-container">
-        <!-- Add your screenshots here -->
-        <img src="https://i.postimg.cc/3rVFfV6P/goaltv-ss1.jpg" alt="Screenshot 1">
-        <img src="https://i.postimg.cc/wTNcCFY3/goaltv-ss2.jpg" alt="Screenshot 2">
-        <img src="https://i.postimg.cc/3rdZBYLX/goaltv-ss3.jpg" alt="Screenshot 3">
-        <img src="https://i.postimg.cc/SjbM6h5b/goaltv-ss4.jpg" alt="Screenshot 4">
-        <img src="https://i.postimg.cc/g2PqmRGs/goaltv-ss5.jpg" alt="Screenshot 5">
+      <div class="meta-item">
+        <div class="meta-value">4.8 ★</div>
+        <div class="meta-label">2M reviews</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-value">4 MB</div>
+        <div class="meta-label">App Size</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-value">12+</div>
+        <div class="meta-label">Rated for 12+</div>
       </div>
     </div>
-    <div class="app-description">
-      <h2>About This App</h2>
-      <p>ပရီးမီးယားလိဂ် , လာလီဂါ ,စီးရီးအေ, ဘွန်ဒက်လီဂါ , လိဂ်ဂူးဝမ်း , ချန်ပီယံလိဂ် ,ယူရိုပါလိဂ် အပြင်အခြားသော အသင်းကြီးများရဲ့ ပွဲစဉ်များကို ထုတ်လွှင့်သွားမည်ဖြစ်ပါကြောင်းသတင်းကောင်းပါးလိုက်ပါရစေခင်ဗျာ။</p>
-      <p>GOAL! TV Apk ထဲက Live ကြည့်ရန် Network Stream Player လိုအပ်ပါတယ်ခင်ဗျာ။ GOAL! TV Apk ရယ် Network Stream Player ရယ် ၂ခု ဒေါင်းလော့ဆွဲပြီး install လုပ်ပြီး ကြည့်ရှု့ရမှာပါ</p>
-      <p>Network Stream Player ကို <a href="https://play.google.com/store/apps/details?id=com.genuine.leone">Playstore Link</a> နှိပ်၍ဒေါင်းလို့ရယူပါ။ Playstore မရှိသူများက <a href="https://m.apkpure.com/network-stream-video-player/com.genuine.leone">APKPure Link</a>မှဒေါင်းလော့ရယူနိူင်ပါတယ်။</p>
-      <p>GoalTv Apk ကို Android Tv, Android Box,Android Phone များတွင် ထည့်သွင်းကြည့်ရှု့နိူင်သလို ဘောလုံးပွဲစဉ်များအား 720P HD အရည်အသွေးဖြင့် Engilsh အသံနှင့်နားဆင်ကြည့်ရှု့နိူင်သည့်အပြင် Height Light များ, မြန်မာရုပ်သံလိုင်းများ , 24/7 အားကစားရုပ်သံလိုင်းများ, အသစ်ထွက်မြန်မာစာတန်းထိုးရုပ်ရှင်များ, ကလေးများအတွက် ကာတွန်းချန်နယ်များ,Engilsh Music လိုင်းများ , သဘာဝ ကိုရိုက်ကူးတင်ဆက်နေတဲ့ ထူးဆန်းထွေလာလိုင်းများပါဝင်ပါတယ်ခင်ဗျာ။</p>
-      <p>တစ်နေရာထဲကနေဖြော်ဖြေရေး ရသစုံပေးစွမ်းနိူင်တဲ့ GoalTv ကို Download လုပ်နိူင်ပါပြီ။</p>
+
+    <!-- Install Button -->
+    <div class="download-section">
+      <button id="installBtn" class="download-button" onclick="startDownload()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span id="btnText">Install APK (4MB)</span>
+      </button>
     </div>
+
+    <!-- Single 1:1 Screenshot Preview -->
+    <div class="screenshots-section">
+      <div class="section-title">
+        <span>Screenshots</span>
+        <span class="section-hint">ပုံကြီးချဲ့ကြည့်ရန် နှိပ်ပါ</span>
+      </div>
+      <div class="single-screenshot-wrapper" onclick="openLightbox('https://i.postimg.cc/pdMRCpQ3/20261127-125604.png')">
+        <img src="https://i.postimg.cc/pdMRCpQ3/20261127-125604.png" alt="GoalTv Screenshot">
+        <div class="zoom-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+          ပုံကြီးချဲ့ကြည့်ရန်
+        </div>
+      </div>
+    </div>
+
+    <!-- AFTv Downloader Guide Card -->
+    <div class="aftv-guide-card">
+      <div class="aftv-guide-header">
+        <div class="aftv-guide-title">
+          📺 AFTv Downloader ဖြင့် ဒေါင်းယူနည်း
+        </div>
+        <div class="code-box">
+          <span class="code-value" id="aftvCode">4479163</span>
+          <button type="button" class="copy-btn" id="copyCodeBtn" onclick="copyAftvCode()">Copy</button>
+        </div>
+      </div>
+
+      <!-- AFTv Downloader Image -->
+      <img
+        class="guide-preview-img"
+        src="https://www.aftvnews.com/wp-content/uploads/2024/08/Downloader-app-for-TV-Tablet-Phone.png"
+        alt="AFTv Downloader App"
+        onclick="openLightbox(this.src)"
+      >
+
+      <ol class="aftv-steps">
+        <li>Android TV / TV Box တွင် <strong>AFTv Downloader</strong> App ကို ဖွင့်ပါ။</li>
+        <li>Search / URL ထည့်သည့်နေရာတွင် Code နံပါတ် <strong>4479163</strong> ကို ရိုက်ထည့်ပါ။</li>
+        <li><strong>Go</strong> (သို့မဟုတ်) ဒေါင်းလော့ခလုတ်ကို နှိပ်ပြီး APK ဖိုင် ဒေါင်းဆွဲ၍ Install လုပ်ပါ။</li>
+      </ol>
+    </div>
+
+    <!-- Play Protect Install Guide Card -->
+    <div class="play-protect-card">
+      <div class="play-protect-title">
+        🛡️ Play Protect သတိပေးချက်တက်လျှင် Install တင်နည်း
+      </div>
+
+      <!-- Play Protect Warning Image -->
+      <img
+        class="guide-preview-img"
+        src="https://static.beebom.com/wp-content/uploads/2024/10/Sideloading-an-app-on-Android-and-getting-Unsafe-app-blocked-alarm.jpg"
+        alt="Google Play Protect Warning"
+        onclick="openLightbox(this.src)"
+      >
+
+      <ol class="protect-steps">
+        <li>GoalTv APK ကို Install တင်စဉ် <strong>Google Play Protect</strong> သတိပေးချက် ပေါ်လာပါက <strong>More details</strong> ကို နှိပ်ပါ။</li>
+        <li>ဆက်လက်ပေါ်လာသော ရွေးချယ်မှုထဲမှ <strong>Install anyway</strong> ကို နှိပ်ပြီး ဆက်လက် Install တင်ပါ။</li>
+      </ol>
+    </div>
+
+    <!-- About This App -->
+    <div class="app-description">
+      <div class="section-title">About This App</div>
+      <p>
+        ပရီးမီးယားလိဂ် ၊ လာလီဂါ ၊ စီးရီးအေ ၊ ဘွန်ဒက်လီဂါ ၊ လိဂ်ဂူးဝမ်း ၊ ချန်ပီယံလိဂ် ၊ ယူရိုပါလိဂ် အပြင် အခြားသော အသင်းကြီးများရဲ့ ပွဲစဉ်များကို ထုတ်လွှင့်သွားမည်ဖြစ်ပါကြောင်း သတင်းကောင်းပါးလိုက်ပါရစေခင်ဗျာ။
+      </p>
+      <p>
+        GoalTv Apk ကို Android TV, Android Box, Android Phone များတွင် ထည့်သွင်းကြည့်ရှုနိုင်သလို ဘောလုံးပွဲစဉ်များအား <strong>Full HD</strong> အရည်အသွေးဖြင့် English အသံဖြင့် နားဆင်ကြည့်ရှုနိုင်သည့်အပြင် Highlight များ၊ မြန်မာရုပ်သံလိုင်းများ၊ 24/7 အားကစားရုပ်သံလိုင်းများ၊ အသစ်ထွက် မြန်မာစာတန်းထိုးရုပ်ရှင်များ၊ ကလေးများအတွက် ကာတွန်းချန်နယ်များ၊ English Music လိုင်းများ၊ သဘာဝကို ရိုက်ကူးတင်ဆက်နေတဲ့ ထူးဆန်းထွေလာလိုင်းများ ပါဝင်ပါတယ်ခင်ဗျာ။
+      </p>
+      <p>
+        တစ်နေရာထဲကနေ ဖျော်ဖြေရေး ရသစုံပေးစွမ်းနိုင်တဲ့ GoalTv ကို Download လုပ်နိုင်ပါပြီ။
+      </p>
+    </div>
+
+    <!-- Feature Tags -->
+    <div class="feature-tags">
+      <span class="tag">⚽ Live Football</span>
+      <span class="tag">🎬 မြန်မာစာတန်းထိုးရုပ်ရှင်</span>
+      <span class="tag">📱 Android Phone & TV</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>© Powered by <strong>MgZinMinLwin</strong></p>
+      <p style="margin-top: 4px;">
+        Facebook <a href="fb://page/755321911002453" target="_blank">Page</a> | MYANMAR
+      </p>
+    </footer>
   </div>
-  
-<hr size="0.7" color="#444"><p style="text-align: center;color:#000">© Powered by MgZinMinLwin<span>Facebook <a href="fb://page/755321911002453" target="_blank" class="zml">Page</a> | MYANMAR</span></p></div>  
-</body>
-<script>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightboxImg" src="" alt="Preview">
+  </div>
+
+  <script>
     function startDownload() {
-  var apkUrl = 'GoalTv_1.6.apk';
-  
-  // Method 1: HTML Anchor element တစ်ခုဆောက်ပြီး dynamic download ဆွဲခိုင်းတာ (Webview အတွက် ပိုအဆင်ပြေတယ်)
-  var link = document.createElement('a');
-  link.href = apkUrl;
-  link.download = apkUrl.split('/').pop();
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-}
+      var apkUrl = 'GoalTv_1.6.apk';
+      var btn = document.getElementById('installBtn');
+      var btnText = document.getElementById('btnText');
+
+      // Visual feedback
+      btn.classList.add('downloading');
+      btnText.textContent = 'Downloading GoalTv_1.6.apk...';
+
+      // Dynamic download trigger (WebView friendly)
+      var link = document.createElement('a');
+      link.href = apkUrl;
+      link.download = apkUrl.split('/').pop();
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setTimeout(function() {
+        btn.classList.remove('downloading');
+        btnText.textContent = 'Install APK (4MB)';
+      }, 3000);
+    }
+
+    function copyAftvCode() {
+      var code = document.getElementById('aftvCode').textContent.trim();
+      var copyBtn = document.getElementById('copyCodeBtn');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function() {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function() {
+            copyBtn.textContent = 'Copy';
+          }, 2000);
+        });
+      } else {
+        var tempInput = document.createElement('input');
+        tempInput.value = code;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(function() {
+          copyBtn.textContent = 'Copy';
+        }, 2000);
+      }
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
   </script>
+</body>
 </html>
