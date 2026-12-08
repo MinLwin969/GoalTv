@@ -1,7 +1,0 @@
-#EXTM3U
-#EXT-X-VERSION:3
-
-#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English (Full) — 2",DEFAULT=YES,AUTOSELECT=YES,FORCED=NO,LANGUAGE="en",URI="https://hye1eaipby4w.interkh.com/11_18_26/11/18/11/XCEK77T2/RY2QYNBD/15ce3dd8d1.vtt?ha=21d0fb8f8d3a0e0&hc=f4079de7b210abc&hi=fd9650431a7f6a2&ht=1703d2a1828d9b7&hu=afa162fb4c9bb8a&t=1796970420|User-Agent=Mozilla/5.0%20(iPhone;%20CPU%20iPhone%20OS%2016_0%20like%20Mac%20OS%20X)%20AppleWebKit/605.1.15%20(KHTML,%20like%20Gecko)%20Version/16.0%20Mobile/15E148%20Safari/604.1"
-
-#EXT-X-STREAM-INF:BANDWIDTH=2000000,SUBTITLES="subs"
-https://ab.interkh.com/11_18_26/11/18/11/DUR3T7MA/GTFNHYC7.mp4/master.m3u8?fckz2=aa14588de0bb4c0&ha=21d0fb8f8d3a0e0&hc=f4079de7b210abc&hi=fd9650431a7f6a2&ht=1703d2a1828d9b7&hu=afa162fb4c9bb8a&hui=b62162b9f55663e&t=1796970420|User-Agent=Mozilla/5.0%20(iPhone;%20CPU%20iPhone%20OS%2016_0%20like%20Mac%20OS%20X)%20AppleWebKit/605.1.15%20(KHTML,%20like%20Gecko)%20Version/16.0%20Mobile/15E148%20Safari/604.1
