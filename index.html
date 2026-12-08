@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GoalTv</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #01875f;
@@ -35,7 +32,7 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Pyidaungsu", "Noto Sans Myanmar", sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.65;
@@ -276,7 +273,7 @@
     }
 
     .code-value {
-      font-family: 'Plus Jakarta Sans', monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 14px;
       font-weight: 700;
       color: #111827;
@@ -497,205 +494,192 @@
 </head>
 <body>
 
-  <div class="app-container">
-    <!-- App Header -->
-    <div class="app-info">
-      <img class="logo" src="https://i.postimg.cc/GpNVQPcS/Goaltv.png" alt="Goal!Tv App Icon">
-      <div class="app-details">
-        <h1>GoalTv</h1>
-        <div class="developer-name">MgZinMinLwin</div>
-        <span class="version-badge">Version 1.7</span>
-      </div>
+<div class="app-container">
+  <!-- App Header -->
+  <div class="app-info">
+    <img class="logo" src="https://i.postimg.cc/GpNVQPcS/Goaltv.png" alt="Goal!Tv App Icon">
+    <div class="app-details">
+      <h1>GoalTv</h1>
+      <div class="developer-name">MgZinMinLwin</div>
+      <span class="version-badge">Version 1.7</span>
     </div>
+  </div>
 
-    <!-- App Metadata Stats -->
-    <div class="app-metadata">
-      <div class="meta-item">
-        <div class="meta-value">4.8 ★</div>
-        <div class="meta-label">2M reviews</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-value">4 MB</div>
-        <div class="meta-label">App Size</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-value">12+</div>
-        <div class="meta-label">Rated for 12+</div>
-      </div>
+  <!-- App Metadata Stats -->
+  <div class="app-metadata">
+    <div class="meta-item">
+      <div class="meta-value">4.8 ★</div>
+      <div class="meta-label">2M reviews</div>
     </div>
+    <div class="meta-item">
+      <div class="meta-value">4 MB</div>
+      <div class="meta-label">App Size</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-value">12+</div>
+      <div class="meta-label">Rated for 12+</div>
+    </div>
+  </div>
 
-    <!-- Install Button -->
-    <div class="download-section">
-      <button id="installBtn" class="download-button" onclick="startDownload()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
+  <!-- Install Button -->
+  <div class="download-section">
+    <button id="installBtn" class="download-button" onclick="startDownload()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span id="btnText">Install APK (4MB)</span>
+    </button>
+  </div>
+
+  <!-- Single 1:1 Screenshot Preview -->
+  <div class="screenshots-section">
+    <div class="section-title">
+      <span>Screenshots</span>
+      <span class="section-hint">ပုံကြီးချဲ့ကြည့်ရန် နှိပ်ပါ</span>
+    </div>
+    <div class="single-screenshot-wrapper" onclick="openLightbox('https://i.postimg.cc/pdMRCpQ3/20261127-125604.png')">
+      <img src="https://i.postimg.cc/pdMRCpQ3/20261127-125604.png" alt="GoalTv Screenshot">
+      <div class="zoom-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <line x1="11" y1="8" x2="11" y2="14"></line>
+          <line x1="8" y1="11" x2="14" y2="11"></line>
         </svg>
-        <span id="btnText">Install APK (4MB)</span>
-      </button>
-    </div>
-
-    <!-- Single 1:1 Screenshot Preview -->
-    <div class="screenshots-section">
-      <div class="section-title">
-        <span>Screenshots</span>
-        <span class="section-hint">ပုံကြီးချဲ့ကြည့်ရန် နှိပ်ပါ</span>
-      </div>
-      <div class="single-screenshot-wrapper" onclick="openLightbox('https://i.postimg.cc/pdMRCpQ3/20261127-125604.png')">
-        <img src="https://i.postimg.cc/pdMRCpQ3/20261127-125604.png" alt="GoalTv Screenshot">
-        <div class="zoom-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            <line x1="11" y1="8" x2="11" y2="14"></line>
-            <line x1="8" y1="11" x2="14" y2="11"></line>
-          </svg>
-          ပုံကြီးချဲ့ကြည့်ရန်
-        </div>
+        ပုံကြီးချဲ့ကြည့်ရန်
       </div>
     </div>
-
-    <!-- AFTv Downloader Guide Card -->
-    <div class="aftv-guide-card">
-      <div class="aftv-guide-header">
-        <div class="aftv-guide-title">
-          📺 AFTv Downloader ဖြင့် ဒေါင်းယူနည်း
-        </div>
-        <div class="code-box">
-          <span class="code-value" id="aftvCode">5174512</span>
-          <button type="button" class="copy-btn" id="copyCodeBtn" onclick="copyAftvCode()">Copy</button>
-        </div>
-      </div>
-
-      <!-- AFTv Downloader Image -->
-      <img
-        class="guide-preview-img"
-        src="https://www.aftvnews.com/wp-content/uploads/2024/08/Downloader-app-for-TV-Tablet-Phone.png"
-        alt="AFTv Downloader App"
-        onclick="openLightbox(this.src)"
-      >
-
-      <ol class="aftv-steps">
-        <li>Android TV / TV Box တွင် <strong>AFTv Downloader</strong> App ကို ဖွင့်ပါ။</li>
-        <li>Search / URL ထည့်သည့်နေရာတွင် Code နံပါတ် <strong>5174512</strong> ကို ရိုက်ထည့်ပါ။</li>
-        <li><strong>Go</strong> (သို့မဟုတ်) ဒေါင်းလော့ခလုတ်ကို နှိပ်ပြီး APK ဖိုင် ဒေါင်းဆွဲ၍ Install လုပ်ပါ။</li>
-      </ol>
-    </div>
-
-    <!-- Play Protect Install Guide Card -->
-    <div class="play-protect-card">
-      <div class="play-protect-title">
-        🛡️ Play Protect သတိပေးချက်တက်လျှင် Install တင်နည်း
-      </div>
-
-      <!-- Play Protect Warning Image -->
-      <img
-        class="guide-preview-img"
-        src="https://static.beebom.com/wp-content/uploads/2024/10/Sideloading-an-app-on-Android-and-getting-Unsafe-app-blocked-alarm.jpg"
-        alt="Google Play Protect Warning"
-        onclick="openLightbox(this.src)"
-      >
-
-      <ol class="protect-steps">
-        <li>GoalTv APK ကို Install တင်စဉ် <strong>Google Play Protect</strong> သတိပေးချက် ပေါ်လာပါက <strong>More details</strong> ကို နှိပ်ပါ။</li>
-        <li>ဆက်လက်ပေါ်လာသော ရွေးချယ်မှုထဲမှ <strong>Install anyway</strong> ကို နှိပ်ပြီး ဆက်လက် Install တင်ပါ။</li>
-      </ol>
-    </div>
-
-    <!-- About This App -->
-    <div class="app-description">
-      <div class="section-title">About This App</div>
-      <p>
-        ပရီးမီးယားလိဂ် ၊ လာလီဂါ ၊ စီးရီးအေ ၊ ဘွန်ဒက်လီဂါ ၊ လိဂ်ဂူးဝမ်း ၊ ချန်ပီယံလိဂ် ၊ ယူရိုပါလိဂ် အပြင် အခြားသော အသင်းကြီးများရဲ့ ပွဲစဉ်များကို ထုတ်လွှင့်သွားမည်ဖြစ်ပါကြောင်း သတင်းကောင်းပါးလိုက်ပါရစေခင်ဗျာ။
-      </p>
-      <p>
-        GoalTv Apk ကို Android TV, Android Box, Android Phone များတွင် ထည့်သွင်းကြည့်ရှုနိုင်သလို ဘောလုံးပွဲစဉ်များအား <strong>Full HD</strong> အရည်အသွေးဖြင့် English အသံဖြင့် နားဆင်ကြည့်ရှုနိုင်သည့်အပြင် Highlight များ၊ မြန်မာရုပ်သံလိုင်းများ၊ 24/7 အားကစားရုပ်သံလိုင်းများ၊ အသစ်ထွက် မြန်မာစာတန်းထိုးရုပ်ရှင်များ၊ ကလေးများအတွက် ကာတွန်းချန်နယ်များ၊ English Music လိုင်းများ၊ သဘာဝကို ရိုက်ကူးတင်ဆက်နေတဲ့ ထူးဆန်းထွေလာလိုင်းများ ပါဝင်ပါတယ်ခင်ဗျာ။
-      </p>
-      <p>
-        တစ်နေရာထဲကနေ ဖျော်ဖြေရေး ရသစုံပေးစွမ်းနိုင်တဲ့ GoalTv ကို Download လုပ်နိုင်ပါပြီ။
-      </p>
-    </div>
-
-    <!-- Feature Tags -->
-    <div class="feature-tags">
-      <span class="tag">⚽ Live Football</span>
-      <span class="tag">🎬 မြန်မာစာတန်းထိုးရုပ်ရှင်</span>
-      <span class="tag">📱 Android Phone & TV</span>
-    </div>
-
-    <!-- Footer -->
-    <footer class="app-footer">
-      <p>© Powered by <strong>MgZinMinLwin</strong></p>
-      <p style="margin-top: 4px;">
-        Facebook <a href="fb://page/755321911002453" target="_blank">Page</a> | MYANMAR
-      </p>
-    </footer>
   </div>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <span class="lightbox-close">&times;</span>
-    <img id="lightboxImg" src="" alt="Preview">
+  <!-- AFTv Downloader Guide Card -->
+  <div class="aftv-guide-card">
+    <div class="aftv-guide-header">
+      <div class="aftv-guide-title">
+        📺 AFTv Downloader ဖြင့် ဒေါင်းယူနည်း
+      </div>
+      <div class="code-box">
+        <span class="code-value" id="aftvCode">5174512</span>
+        <button type="button" class="copy-btn" id="copyCodeBtn" onclick="copyAftvCode()">Copy</button>
+      </div>
+    </div>
+
+    <!-- AFTv Downloader Image -->
+    <img class="guide-preview-img" src="https://www.aftvnews.com/wp-content/uploads/2024/08/Downloader-app-for-TV-Tablet-Phone.png" alt="AFTv Downloader App" onclick="openLightbox(this.src)">
+
+    <ol class="aftv-steps">
+      <li>Android TV / TV Box တွင် <strong>AFTv Downloader</strong> App ကို ဖွင့်ပါ။</li>
+      <li>Search / URL ထည့်သည့်နေရာတွင် Code နံပါတ် <strong>5174512</strong> ကို ရိုက်ထည့်ပါ။</li>
+      <li><strong>Go</strong> (သို့မဟုတ်) ဒေါင်းလော့ခလုတ်ကို နှိပ်ပြီး APK ဖိုင် ဒေါင်းဆွဲ၍ Install လုပ်ပါ။</li>
+    </ol>
   </div>
 
-  <script>
-    function startDownload() {
-      var apkUrl = 'GoalTv_1.7.apk';
-      var btn = document.getElementById('installBtn');
-      var btnText = document.getElementById('btnText');
+  <!-- Play Protect Install Guide Card -->
+  <div class="play-protect-card">
+    <div class="play-protect-title">
+      🛡️ Play Protect သတိပေးချက်တက်လျှင် Install တင်နည်း
+    </div>
 
-      // Visual feedback
-      btn.classList.add('downloading');
-      btnText.textContent = 'Downloading GoalTv_1.6.apk...';
+    <!-- Play Protect Warning Image -->
+    <img class="guide-preview-img" src="https://static.beebom.com/wp-content/uploads/2024/10/Sideloading-an-app-on-Android-and-getting-Unsafe-app-blocked-alarm.jpg" alt="Google Play Protect Warning" onclick="openLightbox(this.src)">
 
-      // Dynamic download trigger (WebView friendly)
-      var link = document.createElement('a');
-      link.href = apkUrl;
-      link.download = apkUrl.split('/').pop();
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+    <ol class="protect-steps">
+      <li>GoalTv APK ကို Install တင်စဉ် <strong>Google Play Protect</strong> သတိပေးချက် ပေါ်လာပါက <strong>More details</strong> ကို နှိပ်ပါ။</li>
+      <li>ဆက်လက်ပေါ်လာသော ရွေးချယ်မှုထဲမှ <strong>Install anyway</strong> ကို နှိပ်ပြီး ဆက်လက် Install တင်ပါ။</li>
+    </ol>
+  </div>
 
-      setTimeout(function() {
-        btn.classList.remove('downloading');
-        btnText.textContent = 'Install APK (4MB)';
-      }, 3000);
-    }
+  <!-- About This App -->
+  <div class="app-description">
+    <div class="section-title">About This App</div>
+    <p>
+      ပရီးမီးယားလိဂ် ၊ လာလီဂါ ၊ စီးရီးအေ ၊ ဘွန်ဒက်လီဂါ ၊ လိဂ်ဂူးဝမ်း ၊ ချန်ပီယံလိဂ် ၊ ယူရိုပါလိဂ် အပြင် အခြားသော အသင်းကြီးများရဲ့ ပွဲစဉ်များကို ထုတ်လွှင့်သွားမည်ဖြစ်ပါကြောင်း သတင်းကောင်းပါးလိုက်ပါရစေခင်ဗျာ။
+    </p>
+    <p>
+      GoalTv Apk ကို Android TV, Android Box, Android Phone များတွင် ထည့်သွင်းကြည့်ရှုနိုင်သလို ဘောလုံးပွဲစဉ်များအား <strong>Full HD</strong> အရည်အသွေးဖြင့် English အသံဖြင့် နားဆင်ကြည့်ရှုနိုင်သည့်အပြင် Highlight များ၊ မြန်မာရုပ်သံလိုင်းများ၊ 24/7 အားကစားရုပ်သံလိုင်းများ၊ အသစ်ထွက် မြန်မာစာတန်းထိုးရုပ်ရှင်များ၊ ကလေးများအတွက် ကာတွန်းချန်နယ်များ၊ English Music လိုင်းများ၊ သဘာဝကို ရိုက်ကူးတင်ဆက်နေတဲ့ ထူးဆန်းထွေလာလိုင်းများ ပါဝင်ပါတယ်ခင်ဗျာ။
+    </p>
+    <p>
+      တစ်နေရာထဲကနေ ဖျော်ဖြေရေး ရသစုံပေးစွမ်းနိုင်တဲ့ GoalTv ကို Download လုပ်နိုင်ပါပြီ။
+    </p>
+  </div>
 
-    function copyAftvCode() {
-      var code = document.getElementById('aftvCode').textContent.trim();
-      var copyBtn = document.getElementById('copyCodeBtn');
+  <!-- Feature Tags -->
+  <div class="feature-tags">
+    <span class="tag">⚽ Live Football</span>
+    <span class="tag">🎬 မြန်မာစာတန်းထိုးရုပ်ရှင်</span>
+    <span class="tag">📱 Android Phone & TV</span>
+  </div>
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(function() {
-          copyBtn.textContent = 'Copied!';
-          setTimeout(function() {
-            copyBtn.textContent = 'Copy';
-          }, 2000);
-        });
-      } else {
-        var tempInput = document.createElement('input');
-        tempInput.value = code;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>© Powered by <strong>MgZinMinLwin</strong></p>
+    <p style="margin-top: 4px;">
+      Facebook <a href="fb://page/755321911002453" target="_blank">Page</a> | MYANMAR
+    </p>
+  </footer>
+</div>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">&times;</span>
+  <img id="lightboxImg" src="" alt="Preview">
+</div>
+
+<script>
+  function startDownload() {
+    var apkUrl = 'GoalTv_1.7.apk';
+    var btn = document.getElementById('installBtn');
+    var btnText = document.getElementById('btnText');
+
+    // Visual feedback
+    btn.classList.add('downloading');
+    btnText.textContent = 'Downloading GoalTv_1.7.apk...';
+
+    // Dynamic download trigger (WebView friendly)
+    var link = document.createElement('a');
+    link.href = apkUrl;
+    link.download = apkUrl.split('/').pop();
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setTimeout(function() {
+      btn.classList.remove('downloading');
+      btnText.textContent = 'Install APK (4MB)';
+    }, 3000);
+  }
+
+  function copyAftvCode() {
+    var code = document.getElementById('aftvCode').textContent.trim();
+    var copyBtn = document.getElementById('copyCodeBtn');
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function() {
         copyBtn.textContent = 'Copied!';
-        setTimeout(function() {
-          copyBtn.textContent = 'Copy';
-        }, 2000);
-      }
+        setTimeout(function() { copyBtn.textContent = 'Copy'; }, 2000);
+      });
+    } else {
+      var tempInput = document.createElement('input');
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(function() { copyBtn.textContent = 'Copy'; }, 2000);
     }
+  }
 
-    function openLightbox(src) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightbox').classList.add('active');
-    }
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('active');
+  }
 
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('active');
-    }
-  </script>
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+  }
+</script>
+
 </body>
 </html>
